@@ -1,0 +1,45 @@
+src/app/layout.tsx
+  h_e494102df73193 3-4,6-8,11-13,21,25-29,31
+src/app/page.tsx
+  s_d9c2d662fc1b43::t_e82f8d5346a82f 1-5,9,11-13,17-19
+  h_e494102df73193 7,10,14-16
+src/design/utils/className.ts
+  h_e494102df73193 1-6
+src/components/elementary/button.tsx
+  s_d9c2d662fc1b43::t_7773454b3e2d71 1,6,8,10,14,21-28,31-33,35-40,43-54,56-57
+  h_e494102df73193 2-5,29-30,34,41-42,55,58-59
+  s_d9c2d662fc1b43::t_fa9000556a472d 12
+  s_d9c2d662fc1b43::t_c0c4cbfea72977 7,9,11,13,15-20
+src/app/globals.css
+  s_d9c2d662fc1b43::t_8f0965c174e8d9 81,83
+  s_d9c2d662fc1b43::t_42e7c695ac0982 3-5,7-9,11-46,49-56,58-65,69-71,74-78,87
+  h_e494102df73193 6,10,47,57
+  s_d9c2d662fc1b43::t_fecacb4eab5bfb 82
+.idea/biome.xml
+  h_e494102df73193 1-8
+package.json
+  h_e494102df73193 13,16-17
+pnpm-lock.yaml
+  h_e494102df73193 11-13,23-25,550-553,725-727,1090-1091,1249-1250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "baf5b1e18fe5c1ef221f2095a3be7bde6ee49d60fd91819872ae1b39899652f2",
+  "prompts": {},
+  "humans": {
+    "h_e494102df73193": {
+      "author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d9c2d662fc1b43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de92f7c5-3101-48cd-86b0-192fc050875b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  }
+}
