@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+
+  --color-orange-50: oklch(97% 0.025 52.7);
+  --color-orange-100: oklch(94% 0.05 52.7);
+  --color-orange-200: oklch(88% 0.092 52.7);
+  --color-orange-300: oklch(81% 0.134 52.7);
+  --color-orange-400: oklch(73% 0.16 52.7);
+  --color-orange-500: #e67514;
+  --color-orange-600: oklch(57% 0.168 52.7);
+  --color-orange-700: oklch(49% 0.151 52.7);
+  --color-orange-800: oklch(41% 0.126 52.7);
+  --color-orange-900: oklch(34% 0.101 52.7);
+  --color-orange-950: oklch(26% 0.076 52.7);
+
+  --color-green-50: oklch(97% 0.024 148.9);
+  --color-green-100: #d3eccd;
+  --color-green-200: oklch(88% 0.089 148.9);
+  --color-green-300: oklch(81% 0.13 148.9);
+  --color-green-400: oklch(73% 0.154 148.9);
+  --color-green-500: oklch(65% 0.162 148.9);
+  --color-green-600: #06923e;
+  --color-green-700: oklch(49% 0.146 148.9);
+  --color-green-800: oklch(41% 0.121 148.9);
+  --color-green-900: oklch(34% 0.097 148.9);
+  --color-green-950: oklch(26% 0.073 148.9);
+
+  --color-neutral-50: oklch(97% 0.008 145);
+  --color-neutral-100: oklch(94% 0.008 145);
+  --color-neutral-200: oklch(88% 0.008 145);
+  --color-neutral-300: oklch(81% 0.008 145);
+  --color-neutral-400: oklch(73% 0.008 145);
+  --color-neutral-500: oklch(65% 0.008 145);
+  --color-neutral-600: oklch(57% 0.008 145);
+  --color-neutral-700: oklch(49% 0.008 145);
+  --color-neutral-800: oklch(41% 0.008 145);
+  --color-neutral-900: oklch(34% 0.008 145);
+  --color-neutral-950: #212121;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-green-50);
+  --foreground: var(--color-neutral-950);
+  --muted: var(--color-neutral-700);
+  --surface: var(--color-green-100);
+  --border: var(--color-neutral-200);
+  --accent: var(--color-orange-700);
+  --accent-strong: var(--color-orange-500);
+}
+
+.dark {
+  --background: var(--color-neutral-950);
+  --foreground: var(--color-neutral-50);
+  --muted: var(--color-neutral-400);
+  --surface: var(--color-neutral-900);
+  --border: var(--color-neutral-800);
+  --accent: var(--color-orange-500);
+  --accent-strong: var(--color-orange-400);
 }
 
 @theme inline {
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-funnel-display);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+  background-blend-mode: soft-light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-background text-foreground font-sans;
 }
