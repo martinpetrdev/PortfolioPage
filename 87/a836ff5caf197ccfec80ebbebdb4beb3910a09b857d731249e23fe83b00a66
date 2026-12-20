@@ -1,0 +1,27 @@
+src/components/about/About.tsx
+  h_e494102df73193 17,22
+  s_92cc4a28df0062::t_bcb809989b9da5 334
+src/components/hero/MainHero.tsx
+  s_92cc4a28df0062::t_bcb809989b9da5 215,252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "87a836ff5caf197ccfec80ebbebdb4beb3910a09b857d731249e23fe83b00a66",
+  "prompts": {},
+  "humans": {
+    "h_e494102df73193": {
+      "author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_92cc4a28df0062": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5c792f6c-a470-4a18-b569-2824af37b4f8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  }
+}
