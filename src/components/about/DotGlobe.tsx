@@ -407,7 +407,7 @@ export function DotGlobe(props: DotGlobeProps) {
 
   return (
     <div ref={box} aria-hidden className={props.className}>
-      <div className="relative aspect-square">
+      <div className="relative aspect-square max-md:sticky max-md:top-[max(var(--pad),calc(50svh-min(100vw-2*var(--pad),28rem)/2))]">
         <div
           className="-translate-1/2 pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square [mask-image:radial-gradient(closest-side,black_55%,transparent)]"
           style={{ width: `${BLEED * 100}%` }}
@@ -417,6 +417,7 @@ export function DotGlobe(props: DotGlobeProps) {
           <Callout ref={callout} reveal={reveal} time={time} />
         </div>
       </div>
+      <div className="h-[80svh] motion-reduce:hidden md:hidden" />
     </div>
   );
 }
