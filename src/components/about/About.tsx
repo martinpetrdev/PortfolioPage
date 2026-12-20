@@ -14,12 +14,12 @@ import { animationAt } from "@/components/hero/animations";
 import { cn } from "@/design/utils/className";
 
 const STATEMENT =
-  "Give me the whole problem. I design it, build it, secure it, ship it and own it when it breaks. Healthcare AI at Oscillator Labs. Tour de App top 5, twice.";
+  "I design, build, secure and ship software, and I fix it when it breaks. I'm building healthcare AI at Oscillator Labs right now. Top 5 in Tour de App, twice.";
 const ACCENT_WORDS = new Set(["twice."]);
 
 // Proof first, age last: read after the work, "19" lands as a surprise rather than a caveat.
 const BIO =
-  "I’ve been shipping production software for years, professionally for the last year and a half. At Oscillator Labs I\u00a0build speech-to-text with speaker diarization and ship it on Azure. I\u00a0use AI every day, but I\u00a0still write most of my code by hand. ";
+  "I've been building my own projects for years, and shipping production code professionally for the last year and a half. At Oscillator Labs I build speech-to-text with speaker diarization and ship it on Azure. I use AI daily, but I still write most of my code by hand. ";
 const BIO_KICKER = "I’m 19 years old.";
 
 // Each word has its own slice of scroll progress dependent on its length
@@ -331,7 +331,7 @@ export function About() {
       <section
         id="about"
         aria-labelledby="about-title"
-        className="@container relative overflow-x-clip px-(--pad) pt-[calc(var(--pad)*3)] pb-[calc(var(--pad)*4)] [--end:calc(var(--pad)+var(--name)*2.954)] [--name:min(calc(100cqw/3.1),calc((100dvh-2*var(--pad))*0.68))] [--pad:1.5rem] [--split:calc(var(--pad)+var(--name)*1.82)] [--bio:max(1.125rem,calc(var(--name)*0.056))] [--statement:max(1.75rem,calc(var(--name)*0.155))] md:[--pad:3rem]"
+        className="@container relative overflow-x-clip px-(--pad) pt-[calc(var(--pad)*3)] pb-[calc(var(--pad)*4)] [--end:calc(var(--pad)+var(--name)*2.954)] [--name:min(calc(100cqw/3.1),calc((100svh-2*var(--pad))*0.68))] [--pad:1.5rem] [--split:calc(var(--pad)+var(--name)*1.82)] [--bio:max(1.125rem,calc(var(--name)*0.056))] [--statement:max(1.75rem,calc(var(--name)*0.155))] md:[--pad:3rem]"
       >
         <h2 id="about-title" className="sr-only">
           About me

@@ -212,7 +212,7 @@ function Photo() {
 
   return (
     <motion.div
-      className="absolute bottom-0 left-1/2 aspect-2412/2181 h-full -translate-x-1/2"
+      className="absolute bottom-0 left-1/2 aspect-2412/2181 h-[min(100%,130cqw)] -translate-x-1/2"
       {...photoAnimation}
     >
       <canvas
@@ -249,7 +249,7 @@ export function MainHero() {
     <MotionConfig reducedMotion="user">
       <section
         id="hero"
-        className="relative h-dvh w-full overflow-hidden @container-size [--name:min(calc((100cqw-2*var(--pad))/3.1),calc((100cqh-2*var(--pad))*0.68))] [--pad:1.5rem] [--cap:calc(var(--name)*0.675)] [--end:calc(var(--pad)+var(--name)*2.954)] md:[--pad:3rem]"
+        className="relative h-svh w-full overflow-hidden @container-size [--name:min(calc((100cqw-2*var(--pad))/3.1),calc((100cqh-2*var(--pad))*0.68))] [--pad:1.5rem] [--cap:calc(var(--name)*0.675)] [--end:calc(var(--pad)+var(--name)*2.954)] md:[--pad:3rem]"
       >
         <Background />
 
