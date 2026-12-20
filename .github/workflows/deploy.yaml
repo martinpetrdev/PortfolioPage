@@ -1,0 +1,67 @@
+name: Deploy pipeline
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  REGISTRY: registry.cloud.martinpetr.dev
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Generate image tag
+        id: tag
+        run: echo "tag=sha-$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      - name: Build & push web
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: ${{ env.REGISTRY }}/martinpetr-portfolio/web:${{ steps.tag.outputs.tag }}, ${{ env.REGISTRY }}/martinpetr-portfolio/web:latest
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+      - name: Update manifests & commit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (steps.filter.outputs.api == 'true' || steps.filter.outputs.gateway == 'true' || steps.filter.outputs.web == 'true' || steps.filter.outputs.db-migration == 'true')
+        run: |
+          TAG="${{ steps.tag.outputs.tag }}"
+
+          cd k8s
+
+          # Configure Git
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Checkout the target branch
+          git checkout main || git checkout -b main
+
+          sed -i "s|image: ${{ env.REGISTRY }}/martinpetr-portfolio/web:.*|image: ${{ env.REGISTRY }}/martinpetr-portfolio/web:${TAG}|g" web.yaml
+          git add web.yaml
+
+          # Commit and push directly to the repo
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(gitops): update image tags to ${TAG}"
+            git push origin main
+          fi
