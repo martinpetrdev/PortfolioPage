@@ -1,0 +1,36 @@
+src/components/about/About.tsx
+  s_4f8d5408a8c5e0::t_3a56c0b6b4c047 20,22,323
+  h_e494102df73193 23
+src/components/about/DotGlobe.tsx
+  s_4f8d5408a8c5e0::t_59368edefaec1d 458
+  s_4f8d5408a8c5e0::t_9688f37728d89e 3,10,109,113-115,376,384,426,431-435,437,440-441,444,454,464,466
+  s_4f8d5408a8c5e0::t_3a56c0b6b4c047 302,304,309-321,398
+  s_4f8d5408a8c5e0::t_7f426aba63a4ac 28,30,32-37,125,128,134-135,268,296-297,375,377,379,382,399-406
+  s_4f8d5408a8c5e0::t_fb4b5c2adbe30a 23,26
+  h_e494102df73193 12,378,383,424-425,429-430,445
+  s_4f8d5408a8c5e0::t_b791cd217d5a4f 4-5,7-9,11,380-381,419-423,427-428,449-453,455-457,459-461,463,465,467-468
+  s_4f8d5408a8c5e0::t_3307c252f03ee5 243,253,255-259,262,266,333-334,436,438-439,442-443,446-448,462,469-481
+  s_4f8d5408a8c5e0::t_0f285525d4bce8 6,29,31,104,298,367-368,417
+  s_4f8d5408a8c5e0::t_9f4ee4de224ba7 418
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b68c08baaefcada7870b7870dbfe2e7960f9a27b7b1f2cca3f8691170591c98f",
+  "prompts": {},
+  "humans": {
+    "h_e494102df73193": {
+      "author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_4f8d5408a8c5e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ada9f746-eca8-4e42-b3b4-fa893e40d20e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  }
+}
