@@ -1,0 +1,26 @@
+k8s/web.yaml
+  h_e494102df73193 1-80
+next.config.ts
+  h_e494102df73193 8
+.dockerignore
+  h_e494102df73193 1-3
+.github/workflows/deploy.yaml
+  h_e494102df73193 1-67
+k8s/kustomization.yaml
+  h_e494102df73193 1-6
+Dockerfile
+  h_e494102df73193 1-45
+k8s/namespace.yaml
+  h_e494102df73193 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4c7e30f913ba135e3ce29f0ef5f562b0d341b86ae03e0232d0ee62196395effd",
+  "prompts": {},
+  "humans": {
+    "h_e494102df73193": {
+      "author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  }
+}
