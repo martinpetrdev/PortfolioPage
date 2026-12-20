@@ -1,0 +1,28 @@
+src/components/hero/MainHero.tsx
+  s_06d46454df7c9c::t_a4ba40f11e7327 184-185,190-194,196-199
+  h_e494102df73193 151,160,167,179,204,207
+  s_06d46454df7c9c::t_6bbd5d6c4cda0e 155-159,163,174-178,180-183,186-189,195,210
+  s_06d46454df7c9c::t_be659f8bc37277 211-212
+  s_06d46454df7c9c::t_da23bbd7339f7d 4-6,18-25,27-29,138-150,152-154,161-162,164-166,168-173,200-203,205-206,208-209,218-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c976022ffdc27eaa0f48bc45539c769c8f706c8917bee59d2c191c57806d6c7",
+  "prompts": {},
+  "humans": {
+    "h_e494102df73193": {
+      "author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_06d46454df7c9c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f72da6a6-2403-409b-8da1-d2d894c9b3da",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  }
+}
