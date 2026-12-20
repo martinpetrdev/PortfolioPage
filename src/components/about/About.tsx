@@ -17,8 +17,10 @@ const STATEMENT =
   "Give me the whole problem. I design it, build it, secure it, ship it and own it when it breaks. Healthcare AI at Oscillator Labs. Tour de App top 5, twice.";
 const ACCENT_WORDS = new Set(["twice."]);
 
+// Proof first, age last: read after the work, "19" lands as a surprise rather than a caveat.
 const BIO =
-  "I’m 19 and I’ve been shipping production software for years, professionally for the last year and a half. At Oscillator Labs I\u00a0build speech-to-text with speaker diarization and ship it on Azure. I\u00a0use AI every day, but I\u00a0still write most of my code by hand.";
+  "I’ve been shipping production software for years, professionally for the last year and a half. At Oscillator Labs I\u00a0build speech-to-text with speaker diarization and ship it on Azure. I\u00a0use AI every day, but I\u00a0still write most of my code by hand. ";
+const BIO_KICKER = "I’m 19 years old.";
 
 // Each word has its own slice of scroll progress dependent on its length
 // to make the fill move at a constant speed per character
@@ -318,6 +320,7 @@ function Bio() {
       transition={animationAt(0.8, 0.8, [0.16, 1, 0.3, 1])}
     >
       {BIO}
+      <span className="text-foreground">{BIO_KICKER}</span>
     </motion.p>
   );
 }
