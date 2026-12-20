@@ -1,4 +1,4 @@
-import type {Easing} from "motion/react";
+import type { Easing } from "motion/react";
 
 const ANIMATION_SPEED = 1.5;
 
@@ -38,4 +38,11 @@ export const photoAnimation = {
   initial: { opacity: 0 },
   animate: { opacity: 1 },
   transition: animationAt(1.8, 1.2),
+  style: { willChange: "opacity" },
+};
+
+export const nameAnimation = {
+  initial: { opacity: 0, filter: "blur(16px)" },
+  animate: { opacity: 1, filter: "blur(0px)" },
+  transition: animationAt(0.9, 1),
 };

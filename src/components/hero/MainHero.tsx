@@ -6,6 +6,7 @@ import {
   animationAt,
   crossMarkAnimation,
   horizontalLineGuideAnimation,
+  nameAnimation,
   photoAnimation,
   verticalLineGuideAnimation,
 } from "@/components/hero/animations";
@@ -160,12 +161,7 @@ function Background() {
 
 function Name() {
   return (
-    <motion.div
-      className="absolute inset-0"
-      initial={{ opacity: 0, filter: "blur(16px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
-      transition={animationAt(0.9, 1)}
-    >
+    <motion.div className="absolute inset-0" {...nameAnimation}>
       <NameText as="h1" />
     </motion.div>
   );
@@ -174,7 +170,7 @@ function Name() {
 /* Makes the text fade out in the center of the face */
 function NamePhotoOverlay() {
   return (
-    <motion.div className="absolute inset-0" {...photoAnimation}>
+    <motion.div className="absolute inset-0" {...nameAnimation}>
       <NameText
         className={`${faceFade} text-transparent [-webkit-text-stroke:1px_color-mix(in_oklab,var(--color-foreground)_35%,transparent)]`}
       />
