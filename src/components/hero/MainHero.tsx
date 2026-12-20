@@ -2,6 +2,7 @@
 
 import { MotionConfig, motion } from "motion/react";
 import Image, { getImageProps } from "next/image";
+import { Background } from "@/components/elementary/background";
 import {
   animationAt,
   crossMarkAnimation,
@@ -150,12 +151,6 @@ function Photo() {
         style={{ maskImage: `url(${getPhotoMask().props.src})` }}
       />
     </motion.div>
-  );
-}
-
-function Background() {
-  return (
-    <div className="grain-strong pointer-events-none absolute inset-0 opacity-15 mix-blend-overlay" />
   );
 }
 
