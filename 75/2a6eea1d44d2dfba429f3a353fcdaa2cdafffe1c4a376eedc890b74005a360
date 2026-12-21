@@ -1,0 +1,30 @@
+src/components/footer/Footer.tsx
+  h_e494102df73193 6,14,20,23,59,61,70,72
+  s_6f0df4f18bfe4d::t_7ee38a93fb8d8b 5
+  s_6f0df4f18bfe4d::t_613df11786fa33 33,38-50,52,56-58,60,62-66,71,74-93,95
+  s_6f0df4f18bfe4d::t_5be60bb4df58d1 67-69
+  s_6f0df4f18bfe4d::t_ffb6bd132a08d3 1-4,7-13,15-19,21-22,24-32,34-37,51,53-55,73,94,96-98
+src/app/page.tsx
+  s_6f0df4f18bfe4d::t_709ef9392dc2df 3,9-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "752a6eea1d44d2dfba429f3a353fcdaa2cdafffe1c4a376eedc890b74005a360",
+  "prompts": {},
+  "humans": {
+    "h_e494102df73193": {
+      "author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_6f0df4f18bfe4d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1150541b-f7d9-434c-a258-cf9dea754ce1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  }
+}
