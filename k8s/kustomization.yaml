@@ -4,3 +4,4 @@ namespace: portfolio
 resources:
   - namespace.yaml
   - web.yaml
+  - web-production.yaml

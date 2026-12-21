@@ -1,0 +1,93 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: portfolio-web-prod-svc
+  namespace: portfolio
+  labels:
+    app: portfolio-web-prod
+spec:
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+  selector:
+    app: portfolio-web-prod
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portfolio-web-prod
+  namespace: portfolio
+  labels:
+    app: portfolio-web-prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portfolio-web-prod
+  template:
+    metadata:
+      labels:
+        app: portfolio-web-prod
+    spec:
+      containers:
+        - name: web-prod
+          image: registry.cloud.martinpetr.dev/martinpetr-portfolio/web-prod:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+              name: http
+          env:
+            - name: PORT
+              value: "3000"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: portfolio-web-prod-ingress
+  namespace: portfolio
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`www.martinpetr.dev`) || Host(`martinpetr.dev`)
+      kind: Rule
+      services:
+        - name: portfolio-web-prod-svc
+          port: 80
+      middlewares:
+        - name: root-to-www-redirect
+  tls:
+    certResolver: cloudflare
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: root-to-www-redirect
+  namespace: portfolio
+spec:
+  redirectRegex:
+    regex: "^https://martinpetr.dev/(.*)"
+    replacement: "https://www.martinpetr.dev/${1}"
+    permanent: true

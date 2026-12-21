@@ -1,0 +1,72 @@
+name: Deploy pipeline (production)
+on:
+  push:
+    branches: [production]
+  pull_request:
+    branches: [production]
+
+env:
+  REGISTRY: registry.cloud.martinpetr.dev
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      # Repo uses SHA-256 objects; actions/checkout inits a SHA-1 repo and can't fetch it.
+      # git clone picks up the object format from the remote.
+      - name: Checkout repository
+        run: |
+          git clone --no-checkout --depth=1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout FETCH_HEAD
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Generate image tag
+        id: tag
+        run: echo "tag=sha-$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      - name: Build & push web
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/production' }}
+          tags: ${{ env.REGISTRY }}/martinpetr-portfolio/web-prod:${{ steps.tag.outputs.tag }}, ${{ env.REGISTRY }}/martinpetr-portfolio/web-prod:latest
+          cache-from: type=gha,scope=web-prod
+          cache-to: type=gha,mode=max,scope=web-prod
+
+      - name: Update manifests & commit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/production'
+        run: |
+          TAG="${{ steps.tag.outputs.tag }}"
+
+          cd k8s
+
+          # Configure Git
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Checkout the target branch
+          git checkout main || git checkout -b main
+
+          sed -i "s|image: ${{ env.REGISTRY }}/martinpetr-portfolio/web-prod:.*|image: ${{ env.REGISTRY }}/martinpetr-portfolio/web-prod:${TAG}|g" web-production.yaml
+          git add web-production.yaml
+
+          # Commit and push directly to the repo
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(gitops): update image tags to ${TAG}"
+            git push origin main
+          fi
