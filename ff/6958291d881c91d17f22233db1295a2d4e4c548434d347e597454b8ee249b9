@@ -1,0 +1,18 @@
+.github/workflows/deploy-prod.yaml
+  h_e494102df73193 1-72
+k8s/web-production.yaml
+  h_e494102df73193 1-93
+k8s/kustomization.yaml
+  h_e494102df73193 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ff6958291d881c91d17f22233db1295a2d4e4c548434d347e597454b8ee249b9",
+  "prompts": {},
+  "humans": {
+    "h_e494102df73193": {
+      "author": "Martin Petr <martinpetrnp@gmail.com>"
+    }
+  }
+}
