@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: registry.cloud.martinpetr.dev/martinpetr-portfolio/web:sha-621e2ab
+          image: registry.cloud.martinpetr.dev/martinpetr-portfolio/web:sha-ef243cb
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
