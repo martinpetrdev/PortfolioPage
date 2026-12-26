@@ -34,10 +34,12 @@ export const crossMarkAnimation = (i: number) => ({
   transition: animationAt(0.95 + i * 0.06, 0.5),
 });
 
+/* Seconds into the intro, the photo waits for this and for its own loading */
+export const PHOTO_DELAY = 1.8 / ANIMATION_SPEED;
+
 export const photoAnimation = {
   initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: animationAt(1.8, 1.2),
+  transition: animationAt(0, 1.2),
   style: { willChange: "opacity" },
 };
 

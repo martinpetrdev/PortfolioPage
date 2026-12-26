@@ -1,8 +1,7 @@
 "use client";
 
 import { MotionConfig, motion } from "motion/react";
-import { getImageProps } from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { Background } from "@/components/elementary/background";
 import {
@@ -10,23 +9,12 @@ import {
   crossMarkAnimation,
   horizontalLineGuideAnimation,
   nameAnimation,
+  PHOTO_DELAY,
   photoAnimation,
   verticalLineGuideAnimation,
 } from "@/components/hero/animations";
 import { cn } from "@/design/utils/className";
-
-/* Grayscale + contrast are baked into the file */
-const { props: photo } = getImageProps({
-  src: "/graphics/me_bw.png",
-  width: 2412,
-  height: 2181,
-  sizes: "(min-width: 768px) 70vw, 200vw",
-  alt: "",
-});
-
-/* 48px-wide copy, shown instantly while the full photo loads */
-const PHOTO_TINY =
-  "data:image/webp;base64,UklGRvQDAABXRUJQVlA4WAoAAAAQAAAALwAAKgAAQUxQSPQBAAABoGxtmyHZ+iIiu7cxsm3btm3btmd77RvwHu2R7aFt89g2Mv7/O8yMrCuIiAlAaodisy5d37dsZnPAIQct2r7gf/55vB5cVsZEWPQdRcR7IX+dA2cysQBGkcL/jsmNMCYL5Bdq+5MI/1+Fu601wSxa3H79BZVJNeZyuGAOC0gqk2ssLeBCGdPsQ/VMK7xW0JhQmPu9aCoqm8CGMSj0jMIQHeHCWFT7nZpO+XNl2DAOgylML3yTDxMmwiIfB3nqwk1imI9LhjK20A5KiKcIBYP89ympVD8a50Ihwgz6VP+ehCiQM52oAf70B4JFmEofIOaWYBZNRQOIrw8byKDAW0qqP3kFFqEdDmucRuk7GZfBQEoKr9uawSC8xUn6ZMpmiJBhhD6URMq4trVZGJT5iZrsq5IwWcDirPokwg8LZhRhKONkL21GsPY0faKnyNqi7EeqSV5YmGyQh4v0Sd7Pz8hZ4D3K/yl/q+xcKGOdA9BjHZUJPZcCkTXpjHMAYLtdZErVn+cUBeBMMuMAFGo2cvsDUnyyf79d1jIPcCaBBfL67HpLkuqZWj3Jp0tLAtaZ/3DIm/GIJH0sDCpeyQ+3lgIQGcCg621SYmGW4smvT4x1QGTM+phemLl4kvfWlAH2k545qd6Tny6tSFHmrMTkj8KcVs+cV1ZQOCDaAQAAUAoAnQEqMAArAD61Sp9MJyOioiq1XVDgFolpAAsDp4C47WezLvJsmgfschkQRZL3ugVYoYXYzkepYdZ4zdBGvi+9BL0kZcdHy+3PTmGR56aiv24w8pB2OMEIgAD+/dtHinxQ+KwVHOthFxnWUcfZppvWhx+6iSwv8Pt4OanLZggfFyzPn404AArzzxOienfmsiAe0zsOHJjydgNWmIVi2TlZcxeWjNXcYNjIv8I5PfiayfXlSSkV34OsnDDO2qHHf6cLn5hS3mj97AkKC3sKT3zMtPV/W65OfYy1hkukuv+AzuERrbIcW6DZ57HZ//K5jioRakfJhwQ3qTxS7I7P+MkHxKwciPsKWLI3aO/T0qYSwuH6P6lf7ZmZEz0u8NRhJG7eOw9pugoIKpinm6AfXlf99Ce8++xTpGmX9Si/Qd+6vaOL4ZVqlqv3jMmHZUY6tcjpYVfn6tDVTTrw+D93J1ASNe5P1WomG3IpC52Bp0rqLLIOWp2XWX5tsFQJfR41HITiAImlOsmhDcNZQ2lNCpDUV1Q0NIqyt4bGSzs5sjHNcGJYixUmjTmpPMCQHN7vUpDxmizw1G9+wo7Wtc/f2dSpt//4rQ5NxapjLfGeW6wuekY9p3E6vAAA";
+import photo from "./me.webp";
 
 const faceFade =
   "mask-[radial-gradient(18cqh_20cqh_at_50%_63%,transparent_35%,black),radial-gradient(closest-side,transparent_20%,black_85%),linear-gradient(transparent_50%,black_50%)] [mask-composite:intersect,add,add]";
@@ -136,13 +124,9 @@ function Role() {
 
 function Photo() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
 
-  preload(photo.src, {
-    as: "image",
-    imageSrcSet: photo.srcSet,
-    imageSizes: photo.sizes,
-    fetchPriority: "high",
-  });
+  preload(photo.src, { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -172,28 +156,18 @@ function Photo() {
       ctx.fillRect(0, 0, w, h);
     };
 
-    const full = new Image();
-    full.sizes = photo.sizes ?? "";
-    full.srcset = photo.srcSet ?? "";
-    full.src = photo.src;
+    const image = new Image();
+    image.src = photo.src;
 
-    const tiny = new Image();
-    tiny.src = PHOTO_TINY;
-
-    // Low-res copy stands in only until the full photo is decoded
-    tiny.decode().then(
-      () => {
-        if (shown !== full) {
-          shown = tiny;
-          draw();
-        }
-      },
-      () => {},
+    // Fade in at its place in the intro, or later if the photo isn't there yet
+    const introTurn = new Promise((resolve) =>
+      setTimeout(resolve, PHOTO_DELAY * 1000),
     );
-    full.decode().then(
+    Promise.all([image.decode(), introTurn]).then(
       () => {
-        shown = full;
+        shown = image;
         draw();
+        setReady(true);
       },
       () => {},
     );
@@ -214,6 +188,7 @@ function Photo() {
     <motion.div
       className="absolute bottom-0 left-1/2 aspect-2412/2181 h-[min(100%,130cqw)] -translate-x-1/2"
       {...photoAnimation}
+      animate={{ opacity: ready ? 1 : 0 }}
     >
       <canvas
         ref={canvasRef}
